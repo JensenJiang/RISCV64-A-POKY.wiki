@@ -40,3 +40,11 @@ After installation, installed files are made formatted packages like RPM via cor
 
 # Image Generation
 ![](http://www.yoctoproject.org/docs/latest/ref-manual/figures/image-generation.png)
+
+## do_rootfs
+Up to now, all packages have been built and located in feed area. In this step, it uses package manager to install packages one by one into the location where the image is derived. After the directory structure is formed, it is changed to a .cpio image file.
+
+![](http://oa15t098u.bkt.clouddn.com/image/riscv-poky-report/rootfs.png)
+
+## do_image
+Finally, create filesystem using the generated image file.
