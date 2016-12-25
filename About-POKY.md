@@ -32,7 +32,6 @@ In "install" stage, installation utility should specify information like uid, gi
 Pseudo gives program the illusion of running in administrator privilege, in which commands like `chmod`, `chown` and `stat` can run successfully. In fact, Pseudo "re-implements" such commands, and saves the metadata of files in other place.
 
 Use sqlite3 utility to look into `files.db`(e.g., `$(BUILD_ENV)/tmp/work/riscv64-poky-linux/curl/7.50.1-r0/pseudo/files.db`) to get more information.
-
 ![](http://oa15t098u.bkt.clouddn.com/image/riscv-poky-report/pseudo.png)
 
 # Package Spliting
