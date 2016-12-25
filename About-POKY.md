@@ -23,7 +23,21 @@ Apply patches provided by the user to the source code.
 
 Do user specified configuration and package configuration and build(e.g., `make`), at last, install the package to a specified path located in the working directory in host(e.g., `make install` or `cp`).
 
+![](http://oa15t098u.bkt.clouddn.com/image/riscv-poky-report/WORKDIR.png)
+
 ## Pseudo
 [Pseudo | Yocto Project](https://www.yoctoproject.org/tools-resources/projects/pseudo)
 
-In "install" stage, installation utility should specify information like uid, gid and ownership for all files. However, such operations require administrator permission, which is thought to be unsafe for host machine. As a result. Pseudo is a tool aiming to solve this problem.
+In "install" stage, installation utility should specify information like uid, gid and ownership for all files. However, such operations require administrator permission, which is thought to be unsafe for host machine. Pseudo is a tool aimed to solve this problem.
+Pseudo gives program the illusion of running in administrator privilege, in which commands like `chmod`, `chown` and `stat` can run successfully. In fact, Pseudo "re-implements" such commands, and saves the metadata of files in other place.
+
+Use sqlite3 utility to look into `files.db`(e.g., `$(BUILD_ENV)/tmp/work/riscv64-poky-linux/curl/7.50.1-r0/pseudo/files.db`) to get more information.
+
+![](http://oa15t098u.bkt.clouddn.com/image/riscv-poky-report/pseudo.png)
+
+# Package Spliting
+![](http://www.yoctoproject.org/docs/latest/ref-manual/figures/analysis-for-package-splitting.png)
+After installation, installed files are made formatted packages like RPM via corresponding package manager. Some are divided into subpackages. For the sake of robustness, every package have to do QA check.
+
+# Image Generation
+![](http://www.yoctoproject.org/docs/latest/ref-manual/figures/image-generation.png)
